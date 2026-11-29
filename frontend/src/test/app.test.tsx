@@ -56,7 +56,7 @@ describe("overview page", () => {
     go("/");
     expect(await screen.findByText("Response success rate")).toBeInTheDocument();
     expect(await screen.findByText("100%")).toBeInTheDocument();
-    expect(screen.getByText("1/1")).toBeInTheDocument();
+    expect(screen.getByText("Recovery operations")).toBeInTheDocument();
     expect(screen.queryByText(/no events have been ingested/i)).not.toBeInTheDocument();
   });
 

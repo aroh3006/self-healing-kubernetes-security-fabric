@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root { color-scheme: dark; }
-body { margin: 0; background: #0b0d12; color: #9aa1ad; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #2a2f3a; border-radius: 6px; }
-::-webkit-scrollbar-track { background: #0b0d12; }
+body { margin: 0; background: #101116; color: #b9b6aa; font-family: "Space Mono", "Share Tech Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #3b3b42; }
+::-webkit-scrollbar-track { background: #101116; }
 
-/* Section labels are numbered by a CSS counter so the numbers never appear in the DOM text. */
-main { counter-reset: section; }
-.section-label { counter-increment: section; @apply text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500; }
-.section-label::before { content: counter(section, decimal-leading-zero) " / "; }
-
-.card { @apply rounded-[10px] border border-ink-700 bg-ink-800; }
-.th { @apply px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500; }
-.td { @apply px-3 py-2.5 text-sm align-top text-slate-300; }
-.btn { @apply inline-flex items-center gap-1 rounded-md border border-ink-600 bg-transparent px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-ink-700 hover:text-white disabled:opacity-40; }
-.btn-primary { @apply border-transparent bg-[#f5f6f8] text-[#0b0d12] hover:bg-white hover:text-[#0b0d12]; }
-.btn-danger { @apply border-red-900 bg-red-950/40 text-red-300 hover:bg-red-900/50 hover:text-red-200; }
-.input { @apply rounded-md border border-ink-600 bg-ink-900 px-2 py-1.5 text-sm text-slate-200 outline-none focus:border-slate-500; }
+/* Tiles are sharp rectangles with no border. Separation comes from the gap and the color. */
+.card { @apply bg-ink-800; }
+.tile-blue { background: #4f6289; color: #f2efe6; }
+.tile-sand { background: #adada3; color: #1d1d20; }
+.section-label { @apply text-[13px] font-normal uppercase tracking-[0.08em] text-cream; }
+.micro { @apply text-[10px] uppercase tracking-[0.14em] text-slate-500; }
+.th { @apply px-3 py-2 text-left text-[10px] font-normal uppercase tracking-[0.14em] text-slate-500; }
+.td { @apply px-3 py-2.5 text-[13px] align-top text-[#cfccc0]; }
+.btn { @apply inline-flex items-center gap-1 border border-ink-600 bg-transparent px-3 py-1.5 text-[11px] uppercase tracking-wider text-[#cfccc0] transition-colors hover:bg-ink-700 hover:text-cream disabled:opacity-40; }
+.btn-primary { @apply border-transparent bg-cream text-ink-800 hover:bg-white hover:text-ink-800; }
+.btn-danger { @apply border-red-900 bg-red-950/40 text-red-300 hover:bg-red-900/50; }
+.input { @apply border border-ink-600 bg-ink-900 px-2 py-1.5 text-[13px] text-cream outline-none focus:border-accent-dim; }

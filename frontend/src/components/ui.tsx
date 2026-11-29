@@ -6,14 +6,29 @@ import { SEV_COLOR, STATUS_COLOR, riskColor } from "../utils/format";
 
 export function Card({ title, right, children, className = "" }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={className}>
+    <section className={`card flex flex-col p-5 ${className}`}>
       {(title || right) && (
-        <header className="mb-3 flex items-center justify-between gap-3">
+        <header className="mb-4 flex items-start justify-between gap-3">
           <h3 className="section-label">{title}</h3>
           {right}
         </header>
       )}
-      <div className="card p-5">{children}</div>
+      <div className="min-h-0 flex-1">{children}</div>
+    </section>
+  );
+}
+
+/** A bento tile. Use `tone` for the slate blue or sand variants. */
+export function Tile({ label, children, footer, tone = "dark", className = "", right }: { label?: ReactNode; children?: ReactNode; footer?: ReactNode; tone?: "dark" | "blue" | "sand"; className?: string; right?: ReactNode }) {
+  const bg = tone === "blue" ? "tile-blue" : tone === "sand" ? "tile-sand" : "card";
+  return (
+    <section className={`${bg} flex flex-col justify-between p-5 ${className}`}>
+      <div className="flex items-start justify-between gap-3">
+        <h3 className={`section-label ${tone === "sand" ? "!text-ink-800" : ""}`}>{label}</h3>
+        {right}
+      </div>
+      <div>{children}</div>
+      {footer && <div className="mt-3 border-t border-white/10 pt-2 text-[11px] uppercase tracking-wider">{footer}</div>}
     </section>
   );
 }
@@ -36,7 +51,7 @@ export function StatusPill({ status }: { status: string }) {
 export function Loading({ label = "Loading" }: { label?: string }) {
   return (
     <div role="status" className="flex items-center gap-2 p-6 text-sm text-slate-400">
-      <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+      <span className="h-3 w-3 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       {label}...
     </div>
   );
@@ -66,15 +81,15 @@ export function EmptyState({ title, hint, action }: { title: string; hint?: stri
   );
 }
 
-export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: string }) {
+export function Stat({ label, value, of, sub, tone, variant = "dark" }: { label: string; value: ReactNode; of?: ReactNode; sub?: ReactNode; tone?: string; variant?: "dark" | "blue" | "sand" }) {
   return (
-    <div className="card p-5">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</div>
-      <div className="mt-2 text-[28px] font-semibold leading-none tracking-tight tabular-nums text-white" style={tone ? { color: tone } : undefined}>
-        {value}
+    <Tile label={label} tone={variant} className="h-full min-h-[120px]">
+      <div className="flex items-end justify-between gap-3">
+        <div className="text-[44px] font-normal leading-none tabular-nums text-cream" style={tone ? { color: tone } : undefined}>{value}</div>
+        {of !== undefined && <div className="pb-1 text-[13px] opacity-80">/ {of}</div>}
       </div>
-      {sub && <div className="mt-2 text-xs text-slate-500">{sub}</div>}
-    </div>
+      {sub && <div className="mt-2 text-[11px] uppercase tracking-wider opacity-70">{sub}</div>}
+    </Tile>
   );
 }
 
@@ -142,11 +157,11 @@ export function PageHeader({ title, subtitle, right }: { title: string; subtitle
   const { pathname } = useLocation();
   const eyebrow = eyebrowFor(pathname);
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-ink-700 pb-8">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
       <div>
-        {eyebrow && <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{eyebrow}</div>}
-        <h1 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-white">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-slate-400">{subtitle}</p>}
+        {eyebrow && <div className="micro mb-2 text-accent">{eyebrow}</div>}
+        <h1 className="text-[28px] font-normal uppercase leading-tight tracking-[0.04em] text-cream">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-slate-400">{subtitle}</p>}
       </div>
       {right}
     </div>
