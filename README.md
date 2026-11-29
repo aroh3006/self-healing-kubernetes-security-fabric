@@ -169,13 +169,6 @@ Notes: authentication is off by default, so anyone with the URL can run scenario
 6. Playwright end-to-end tests.
 7. Grafana dashboards on the Prometheus endpoint.
 
-## Team contribution
-
-| Member | Role | Contribution |
-|---|---|---|
-| (to be filled) | | |
-| (to be filled) | | |
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
