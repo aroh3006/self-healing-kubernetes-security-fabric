@@ -1,0 +1,1 @@
+{"time": "2026-01-01T10:00:00Z", "rule": "Terminal shell in container", "priority": "Notice", "output": "A shell was spawned in a container with an attached terminal", "output_fields": {"k8s.ns.name": "production", "k8s.pod.name": "REPLACE_POD", "container.name": "payment-api", "proc.name": "bash", "proc.pname": "runc:[exec]", "proc.cmdline": "bash"}}

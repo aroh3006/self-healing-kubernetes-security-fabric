@@ -1,0 +1,58 @@
+# Falco rules that produce the fields the Falco parser expects
+# (backend/app/detection/adapters.py). Rule names matter: the parser maps events
+# to types by keywords in the rule name.
+#
+# Status: written against the Falco rule syntax and macros that ship with the
+# default ruleset. They were NOT run on a Falco binary. Validate with
+# `falco --validate` before use.
+#
+# Fields used: k8s.ns.name, k8s.pod.name, container.name, proc.name, proc.pname,
+# proc.cmdline, fd.name, fd.sip, fd.sport.
+
+- rule: Terminal shell in container
+  desc: A shell was started with an attached terminal inside a container.
+  condition: spawned_process and container and shell_procs and proc.tty != 0
+  output: >
+    Shell in container (ns=%k8s.ns.name pod=%k8s.pod.name container=%container.name
+    proc=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: NOTICE
+  tags: [container, shell, mitre_execution]
+
+- rule: Launch Privileged Container
+  desc: A privileged container was started.
+  condition: container_started and container and container.privileged=true
+  output: >
+    Privileged container started (ns=%k8s.ns.name pod=%k8s.pod.name container=%container.name)
+  priority: WARNING
+  tags: [container, privilege, mitre_privilege_escalation]
+
+- rule: Read sensitive file in container
+  desc: A container read a credential or host level file.
+  condition: >
+    open_read and container and
+    (fd.name in (/etc/shadow, /etc/sudoers, /var/run/docker.sock) or
+     fd.name startswith /var/run/secrets/kubernetes.io/serviceaccount or
+     fd.name startswith /etc/kubernetes/pki)
+  output: >
+    Sensitive file read (ns=%k8s.ns.name pod=%k8s.pod.name container=%container.name
+    proc=%proc.name cmdline=%proc.cmdline fd.name=%fd.name)
+  priority: WARNING
+  tags: [container, filesystem, mitre_credential_access]
+
+- rule: Crypto miner pool connection
+  desc: A container connected to a port commonly used by mining pools.
+  condition: outbound and container and fd.sport in (3333, 5555, 7777, 14444, 45700)
+  output: >
+    Mining pool style connection (ns=%k8s.ns.name pod=%k8s.pod.name container=%container.name
+    proc=%proc.name fd.sip=%fd.sip fd.sport=%fd.sport)
+  priority: CRITICAL
+  tags: [container, network, mitre_impact]
+
+- rule: Unexpected outbound connection from container
+  desc: A container connected to an address outside private ranges.
+  condition: outbound and container and not fd.snet in (rfc_1918_addresses)
+  output: >
+    Outbound connection to a public address (ns=%k8s.ns.name pod=%k8s.pod.name container=%container.name
+    proc=%proc.name fd.sip=%fd.sip fd.sport=%fd.sport)
+  priority: NOTICE
+  tags: [container, network, mitre_exfiltration]

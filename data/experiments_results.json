@@ -1,0 +1,1586 @@
+{
+  "seed": 11,
+  "caveats": [
+    "Rules and scenarios were written together. The detection rates are not independent evidence.",
+    "Evasive variants were written by the author of the rules. They show known gaps only.",
+    "The benign generator is ours. A low false positive rate only covers the traffic we generated.",
+    "Latencies are in-process engine times, not sensor to detection times."
+  ],
+  "detection_evaluation": {
+    "detection": [
+      {
+        "scenario": "compromised-workload",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.035,
+        "latency_ms_p95": 0.057
+      },
+      {
+        "scenario": "suspicious-process",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.033,
+        "latency_ms_p95": 0.091
+      },
+      {
+        "scenario": "privileged-workload",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.03,
+        "latency_ms_p95": 0.058
+      },
+      {
+        "scenario": "sa-misuse",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.039,
+        "latency_ms_p95": 0.144
+      },
+      {
+        "scenario": "unexpected-egress",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.046,
+        "latency_ms_p95": 0.076
+      },
+      {
+        "scenario": "cryptomining",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.036,
+        "latency_ms_p95": 0.108
+      },
+      {
+        "scenario": "malicious-config",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.035,
+        "latency_ms_p95": 0.112
+      },
+      {
+        "scenario": "unauthorized-change",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.034,
+        "latency_ms_p95": 0.064
+      },
+      {
+        "scenario": "credential-exposure",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.031,
+        "latency_ms_p95": 0.07
+      },
+      {
+        "scenario": "lateral-movement",
+        "trials": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "latency_ms_p50": 0.045,
+        "latency_ms_p95": 0.073
+      }
+    ],
+    "evasion": [
+      {
+        "name": "renamed_miner_on_443",
+        "category": "cryptomining",
+        "intended_rules": [
+          "SHF-010"
+        ],
+        "evaded_intended_rule": true,
+        "detected_by_any_rule": true,
+        "rules_that_fired": [
+          "SHF-005"
+        ],
+        "why_it_evades": "Binary renamed and the pool reached on port 443. The mining rule sees no name, port or CPU signal. A different rule may still notice the new external address."
+      },
+      {
+        "name": "python_exfil_over_allowed_path",
+        "category": "reverse_shell",
+        "intended_rules": [
+          "SHF-002",
+          "SHF-003"
+        ],
+        "evaded_intended_rule": true,
+        "detected_by_any_rule": false,
+        "rules_that_fired": [],
+        "why_it_evades": "A python process, not a shell. It talks only to a declared dependency, so no external destination or shell name appears."
+      },
+      {
+        "name": "token_via_proc_environ",
+        "category": "token_theft",
+        "intended_rules": [
+          "SHF-004"
+        ],
+        "evaded_intended_rule": true,
+        "detected_by_any_rule": false,
+        "rules_that_fired": [],
+        "why_it_evades": "The credential is read from /proc/self/environ. The sensitive path list only knows the mounted token path."
+      },
+      {
+        "name": "pivot_over_declared_dependency",
+        "category": "lateral_movement",
+        "intended_rules": [
+          "SHF-009"
+        ],
+        "evaded_intended_rule": true,
+        "detected_by_any_rule": false,
+        "rules_that_fired": [],
+        "why_it_evades": "The attacker moves through a legitimate declared edge (payment-api to postgres). Lateral rules only flag undeclared paths."
+      }
+    ],
+    "benign": {
+      "events": 48682,
+      "false_positives": 0,
+      "rate": 0.0,
+      "by_rule": {}
+    },
+    "hard_negatives": {
+      "events": 4,
+      "flagged": 4,
+      "rate": 1.0,
+      "note": "These are legitimate actions. Every flag is a real false positive."
+    },
+    "caveats": [
+      "Rules and scenarios were written together. The detection rates are not independent evidence.",
+      "Evasive variants were written by the author of the rules. They show known gaps only.",
+      "The benign generator is ours. A low false positive rate only covers the traffic we generated.",
+      "Latencies are in-process engine times, not sensor to detection times."
+    ],
+    "seed": 11
+  },
+  "spread": {
+    "staging/test-runner": {
+      "source": "pod:staging/test-runner-9a9e7",
+      "source_label": "test-runner-9a9e7",
+      "trials": 1000,
+      "seed": 11,
+      "horizon_seconds": 900.0,
+      "no_defence": {
+        "limit_seconds": null,
+        "mean_assets_lost": 12.35,
+        "mean_loss": 9.579,
+        "loss_fraction": 0.7455,
+        "probability_critical_asset": 1.0,
+        "median_seconds_to_critical": 8.8,
+        "top_critical": [
+          {
+            "asset": "postgres-admin",
+            "type": "secret",
+            "probability": 0.995
+          },
+          {
+            "asset": "postgres-933f5",
+            "type": "pod",
+            "probability": 0.991
+          },
+          {
+            "asset": "kube-apiserver",
+            "type": "api",
+            "probability": 0.989
+          },
+          {
+            "asset": "payment-db-creds",
+            "type": "secret",
+            "probability": 0.974
+          },
+          {
+            "asset": "stripe-key",
+            "type": "secret",
+            "probability": 0.973
+          },
+          {
+            "asset": "payment-api-849d7",
+            "type": "pod",
+            "probability": 0.684
+          }
+        ]
+      },
+      "with_response": [
+        {
+          "limit_seconds": 5,
+          "mean_assets_lost": 0.58,
+          "mean_loss": 0.465,
+          "loss_fraction": 0.0362,
+          "probability_critical_asset": 0.23,
+          "median_seconds_to_critical": 3.2,
+          "top_critical": [
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.077
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.075
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.072
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.066
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.008
+            }
+          ],
+          "loss_avoided_fraction": 0.951
+        },
+        {
+          "limit_seconds": 15,
+          "mean_assets_lost": 3.06,
+          "mean_loss": 2.527,
+          "loss_fraction": 0.1966,
+          "probability_critical_asset": 0.81,
+          "median_seconds_to_critical": 7.3,
+          "top_critical": [
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.404
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.383
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.379
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.372
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.235
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.023
+            }
+          ],
+          "loss_avoided_fraction": 0.736
+        },
+        {
+          "limit_seconds": 30,
+          "mean_assets_lost": 6.29,
+          "mean_loss": 5.153,
+          "loss_fraction": 0.401,
+          "probability_critical_asset": 0.987,
+          "median_seconds_to_critical": 8.7,
+          "top_critical": [
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.766
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.745
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.679
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.669
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.653
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.097
+            }
+          ],
+          "loss_avoided_fraction": 0.462
+        },
+        {
+          "limit_seconds": 60,
+          "mean_assets_lost": 9.76,
+          "mean_loss": 7.74,
+          "loss_fraction": 0.6023,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 8.8,
+          "top_critical": [
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.975
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.947
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.934
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.902
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.875
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.304
+            }
+          ],
+          "loss_avoided_fraction": 0.192
+        },
+        {
+          "limit_seconds": 120,
+          "mean_assets_lost": 11.81,
+          "mean_loss": 9.193,
+          "loss_fraction": 0.7154,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 8.8,
+          "top_critical": [
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.995
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.988
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.986
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.965
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.956
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.579
+            }
+          ],
+          "loss_avoided_fraction": 0.04
+        },
+        {
+          "limit_seconds": 300,
+          "mean_assets_lost": 12.35,
+          "mean_loss": 9.579,
+          "loss_fraction": 0.7455,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 8.8,
+          "top_critical": [
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.995
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.991
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.989
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.974
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.973
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.684
+            }
+          ],
+          "loss_avoided_fraction": 0.0
+        }
+      ],
+      "critical_curve": [
+        {
+          "t": 75.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 150.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 225.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 300.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 375.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 450.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 525.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 600.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 675.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 750.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 825.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 900.0,
+          "probability_critical_asset": 1.0
+        }
+      ],
+      "assumptions": {
+        "hop_seconds_mean": {
+          "uses": 5.0,
+          "exposes": 2.0,
+          "has_permission": 20.0,
+          "grants_access_to": 15.0,
+          "communicates_with": 30.0,
+          "runs_on": 90.0,
+          "hosts": 10.0
+        },
+        "note": "Edge probabilities and hop times are assumptions, not measurements."
+      }
+    },
+    "production/web-frontend": {
+      "source": "pod:production/web-frontend-766c4",
+      "source_label": "web-frontend-766c4",
+      "trials": 1000,
+      "seed": 11,
+      "horizon_seconds": 900.0,
+      "no_defence": {
+        "limit_seconds": null,
+        "mean_assets_lost": 12.32,
+        "mean_loss": 9.212,
+        "loss_fraction": 0.734,
+        "probability_critical_asset": 0.99,
+        "median_seconds_to_critical": 12.8,
+        "top_critical": [
+          {
+            "asset": "kube-apiserver",
+            "type": "api",
+            "probability": 0.99
+          },
+          {
+            "asset": "postgres-933f5",
+            "type": "pod",
+            "probability": 0.917
+          },
+          {
+            "asset": "postgres-admin",
+            "type": "secret",
+            "probability": 0.917
+          },
+          {
+            "asset": "payment-db-creds",
+            "type": "secret",
+            "probability": 0.887
+          },
+          {
+            "asset": "stripe-key",
+            "type": "secret",
+            "probability": 0.886
+          },
+          {
+            "asset": "payment-api-849d7",
+            "type": "pod",
+            "probability": 0.77
+          }
+        ]
+      },
+      "with_response": [
+        {
+          "limit_seconds": 5,
+          "mean_assets_lost": 0.52,
+          "mean_loss": 0.398,
+          "loss_fraction": 0.0317,
+          "probability_critical_asset": 0.155,
+          "median_seconds_to_critical": 3.4,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.086
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.058
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.052
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.031
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.03
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.006
+            }
+          ],
+          "loss_avoided_fraction": 0.957
+        },
+        {
+          "limit_seconds": 15,
+          "mean_assets_lost": 2.62,
+          "mean_loss": 2.016,
+          "loss_fraction": 0.1607,
+          "probability_critical_asset": 0.549,
+          "median_seconds_to_critical": 7.9,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.411
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.211
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.209
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.2
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.193
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.126
+            }
+          ],
+          "loss_avoided_fraction": 0.781
+        },
+        {
+          "limit_seconds": 30,
+          "mean_assets_lost": 6.12,
+          "mean_loss": 4.688,
+          "loss_fraction": 0.3735,
+          "probability_critical_asset": 0.861,
+          "median_seconds_to_critical": 11.3,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.778
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.444
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.438
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.42
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.414
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.41
+            }
+          ],
+          "loss_avoided_fraction": 0.491
+        },
+        {
+          "limit_seconds": 60,
+          "mean_assets_lost": 10.07,
+          "mean_loss": 7.618,
+          "loss_fraction": 0.607,
+          "probability_critical_asset": 0.976,
+          "median_seconds_to_critical": 12.7,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.958
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.789
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.778
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.718
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.711
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.602
+            }
+          ],
+          "loss_avoided_fraction": 0.173
+        },
+        {
+          "limit_seconds": 120,
+          "mean_assets_lost": 11.94,
+          "mean_loss": 8.947,
+          "loss_fraction": 0.7129,
+          "probability_critical_asset": 0.99,
+          "median_seconds_to_critical": 12.8,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.987
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.901
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.901
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.862
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.862
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.73
+            }
+          ],
+          "loss_avoided_fraction": 0.029
+        },
+        {
+          "limit_seconds": 300,
+          "mean_assets_lost": 12.31,
+          "mean_loss": 9.209,
+          "loss_fraction": 0.7338,
+          "probability_critical_asset": 0.99,
+          "median_seconds_to_critical": 12.8,
+          "top_critical": [
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.99
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.917
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.916
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.886
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.886
+            },
+            {
+              "asset": "payment-api-849d7",
+              "type": "pod",
+              "probability": 0.77
+            }
+          ],
+          "loss_avoided_fraction": 0.0
+        }
+      ],
+      "critical_curve": [
+        {
+          "t": 75.0,
+          "probability_critical_asset": 0.986
+        },
+        {
+          "t": 150.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 225.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 300.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 375.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 450.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 525.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 600.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 675.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 750.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 825.0,
+          "probability_critical_asset": 0.99
+        },
+        {
+          "t": 900.0,
+          "probability_critical_asset": 0.99
+        }
+      ],
+      "assumptions": {
+        "hop_seconds_mean": {
+          "uses": 5.0,
+          "exposes": 2.0,
+          "has_permission": 20.0,
+          "grants_access_to": 15.0,
+          "communicates_with": 30.0,
+          "runs_on": 90.0,
+          "hosts": 10.0
+        },
+        "note": "Edge probabilities and hop times are assumptions, not measurements."
+      }
+    },
+    "production/payment-api": {
+      "source": "pod:production/payment-api-849d7",
+      "source_label": "payment-api-849d7",
+      "trials": 1000,
+      "seed": 11,
+      "horizon_seconds": 900.0,
+      "no_defence": {
+        "limit_seconds": null,
+        "mean_assets_lost": 12.84,
+        "mean_loss": 9.319,
+        "loss_fraction": 0.767,
+        "probability_critical_asset": 1.0,
+        "median_seconds_to_critical": 1.8,
+        "top_critical": [
+          {
+            "asset": "stripe-key",
+            "type": "secret",
+            "probability": 1.0
+          },
+          {
+            "asset": "payment-db-creds",
+            "type": "secret",
+            "probability": 1.0
+          },
+          {
+            "asset": "kube-apiserver",
+            "type": "api",
+            "probability": 0.997
+          },
+          {
+            "asset": "postgres-933f5",
+            "type": "pod",
+            "probability": 0.985
+          },
+          {
+            "asset": "postgres-admin",
+            "type": "secret",
+            "probability": 0.985
+          },
+          {
+            "asset": "payment-api-d389b",
+            "type": "pod",
+            "probability": 0.721
+          }
+        ]
+      },
+      "with_response": [
+        {
+          "limit_seconds": 5,
+          "mean_assets_lost": 1.67,
+          "mean_loss": 1.459,
+          "loss_fraction": 0.1201,
+          "probability_critical_asset": 0.86,
+          "median_seconds_to_critical": 1.5,
+          "top_critical": [
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.628
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.588
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.097
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.079
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.03
+            }
+          ],
+          "loss_avoided_fraction": 0.843
+        },
+        {
+          "limit_seconds": 15,
+          "mean_assets_lost": 4.37,
+          "mean_loss": 3.626,
+          "loss_fraction": 0.2984,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 1.8,
+          "top_critical": [
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.943
+            },
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.931
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.486
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.399
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.344
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.02
+            }
+          ],
+          "loss_avoided_fraction": 0.611
+        },
+        {
+          "limit_seconds": 30,
+          "mean_assets_lost": 7.42,
+          "mean_loss": 5.827,
+          "loss_fraction": 0.4795,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 1.8,
+          "top_critical": [
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 0.998
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 0.997
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.786
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.778
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.739
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.102
+            }
+          ],
+          "loss_avoided_fraction": 0.375
+        },
+        {
+          "limit_seconds": 60,
+          "mean_assets_lost": 10.67,
+          "mean_loss": 7.958,
+          "loss_fraction": 0.655,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 1.8,
+          "top_critical": [
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.966
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.946
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.935
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.36
+            }
+          ],
+          "loss_avoided_fraction": 0.146
+        },
+        {
+          "limit_seconds": 120,
+          "mean_assets_lost": 12.45,
+          "mean_loss": 9.071,
+          "loss_fraction": 0.7466,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 1.8,
+          "top_critical": [
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.996
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.977
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.977
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.629
+            }
+          ],
+          "loss_avoided_fraction": 0.027
+        },
+        {
+          "limit_seconds": 300,
+          "mean_assets_lost": 12.84,
+          "mean_loss": 9.317,
+          "loss_fraction": 0.7668,
+          "probability_critical_asset": 1.0,
+          "median_seconds_to_critical": 1.8,
+          "top_critical": [
+            {
+              "asset": "stripe-key",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "payment-db-creds",
+              "type": "secret",
+              "probability": 1.0
+            },
+            {
+              "asset": "kube-apiserver",
+              "type": "api",
+              "probability": 0.997
+            },
+            {
+              "asset": "postgres-933f5",
+              "type": "pod",
+              "probability": 0.985
+            },
+            {
+              "asset": "postgres-admin",
+              "type": "secret",
+              "probability": 0.985
+            },
+            {
+              "asset": "payment-api-d389b",
+              "type": "pod",
+              "probability": 0.719
+            }
+          ],
+          "loss_avoided_fraction": 0.0
+        }
+      ],
+      "critical_curve": [
+        {
+          "t": 75.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 150.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 225.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 300.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 375.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 450.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 525.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 600.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 675.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 750.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 825.0,
+          "probability_critical_asset": 1.0
+        },
+        {
+          "t": 900.0,
+          "probability_critical_asset": 1.0
+        }
+      ],
+      "assumptions": {
+        "hop_seconds_mean": {
+          "uses": 5.0,
+          "exposes": 2.0,
+          "has_permission": 20.0,
+          "grants_access_to": 15.0,
+          "communicates_with": 30.0,
+          "runs_on": 90.0,
+          "hosts": 10.0
+        },
+        "note": "Edge probabilities and hop times are assumptions, not measurements."
+      }
+    }
+  },
+  "blast_radius": {
+    "staging/test-runner": {
+      "additive_risk_score": 65.5,
+      "expected_loss": 6.159,
+      "loss_fraction": 0.4793,
+      "max_critical_probability": 0.9
+    },
+    "production/web-frontend": {
+      "additive_risk_score": 72.6,
+      "expected_loss": 5.766,
+      "loss_fraction": 0.4594,
+      "max_critical_probability": 0.9
+    },
+    "production/payment-api": {
+      "additive_risk_score": 84.6,
+      "expected_loss": 5.742,
+      "loss_fraction": 0.4726,
+      "max_critical_probability": 1.0
+    }
+  },
+  "playbook_scoring": {
+    "staging/test-runner": [
+      {
+        "playbook": "quarantine_workload",
+        "loss_before": 6.159,
+        "loss_after": 0,
+        "containment_gain": 1.0,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.04,
+        "broken_dependencies": [],
+        "effectiveness": 0.8
+      },
+      {
+        "playbook": "replace_workload",
+        "loss_before": 6.159,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 1.0
+      },
+      {
+        "playbook": "enforce_network_policy",
+        "loss_before": 6.159,
+        "loss_after": 5.756,
+        "containment_gain": 0.065,
+        "persistence_removal": 0.0,
+        "foothold": "untouched",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 0.039
+      },
+      {
+        "playbook": "isolate_namespace",
+        "loss_before": 6.159,
+        "loss_after": 5.783,
+        "containment_gain": 0.061,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 0.237
+      },
+      {
+        "playbook": "suspend_deployment",
+        "loss_before": 6.159,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.04,
+        "broken_dependencies": [],
+        "effectiveness": 1.0
+      }
+    ],
+    "production/web-frontend": [
+      {
+        "playbook": "quarantine_workload",
+        "loss_before": 5.766,
+        "loss_after": 0,
+        "containment_gain": 1.0,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.04,
+        "broken_dependencies": [],
+        "effectiveness": 0.8
+      },
+      {
+        "playbook": "replace_workload",
+        "loss_before": 5.766,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 1.0
+      },
+      {
+        "playbook": "enforce_network_policy",
+        "loss_before": 5.766,
+        "loss_after": 5.586,
+        "containment_gain": 0.031,
+        "persistence_removal": 0.0,
+        "foothold": "untouched",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 0.019
+      },
+      {
+        "playbook": "isolate_namespace",
+        "loss_before": 5.766,
+        "loss_after": 5.543,
+        "containment_gain": 0.039,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.36,
+        "broken_dependencies": [
+          "production/payment-api -> data/postgres",
+          "production/order-service -> data/postgres",
+          "production/order-service -> data/redis"
+        ],
+        "effectiveness": 0.223
+      },
+      {
+        "playbook": "suspend_deployment",
+        "loss_before": 5.766,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.32,
+        "broken_dependencies": [
+          "production/web-frontend -> production/payment-api",
+          "production/web-frontend -> production/order-service"
+        ],
+        "effectiveness": 1.0
+      }
+    ],
+    "production/payment-api": [
+      {
+        "playbook": "quarantine_workload",
+        "loss_before": 5.742,
+        "loss_after": 0,
+        "containment_gain": 1.0,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.04,
+        "broken_dependencies": [],
+        "effectiveness": 0.8
+      },
+      {
+        "playbook": "replace_workload",
+        "loss_before": 5.742,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 1.0
+      },
+      {
+        "playbook": "enforce_network_policy",
+        "loss_before": 5.742,
+        "loss_after": 5.183,
+        "containment_gain": 0.097,
+        "persistence_removal": 0.0,
+        "foothold": "untouched",
+        "downtime_cost": 0.0,
+        "broken_dependencies": [],
+        "effectiveness": 0.058
+      },
+      {
+        "playbook": "isolate_namespace",
+        "loss_before": 5.742,
+        "loss_after": 5.67,
+        "containment_gain": 0.013,
+        "persistence_removal": 0.5,
+        "foothold": "contained",
+        "downtime_cost": 0.36,
+        "broken_dependencies": [
+          "production/payment-api -> data/postgres",
+          "production/order-service -> data/postgres",
+          "production/order-service -> data/redis"
+        ],
+        "effectiveness": 0.208
+      },
+      {
+        "playbook": "suspend_deployment",
+        "loss_before": 5.742,
+        "loss_after": 0.0,
+        "containment_gain": 1.0,
+        "persistence_removal": 1.0,
+        "foothold": "removed",
+        "downtime_cost": 0.32,
+        "broken_dependencies": [
+          "production/web-frontend -> production/payment-api",
+          "production/payment-api -> data/postgres"
+        ],
+        "effectiveness": 1.0
+      }
+    ]
+  },
+  "learner": {
+    "rules": [
+      {
+        "context": "api_abuse",
+        "learned_choice": "quarantine_workload",
+        "static_choice": "suspend_service_account",
+        "learned_reward": 1.18,
+        "static_reward": 1.0,
+        "q": {
+          "suspend_service_account": 1.068,
+          "quarantine_workload": 1.191
+        }
+      },
+      {
+        "context": "credential_exposure",
+        "learned_choice": "rotate_credentials",
+        "static_choice": "rotate_credentials",
+        "learned_reward": 1.3,
+        "static_reward": 1.3,
+        "q": {
+          "rotate_credentials": 1.241
+        }
+      },
+      {
+        "context": "cryptomining",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.204
+        }
+      },
+      {
+        "context": "lateral_movement",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.163,
+          "enforce_network_policy": 0.147
+        }
+      },
+      {
+        "context": "privilege_change",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.193
+        }
+      },
+      {
+        "context": "privileged_container",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "suspend_deployment": 1.269,
+          "quarantine_workload": 1.18,
+          "replace_workload": 1.5
+        }
+      },
+      {
+        "context": "restarts",
+        "learned_choice": "quarantine_workload",
+        "static_choice": "quarantine_workload",
+        "learned_reward": 1.187,
+        "static_reward": 1.187,
+        "q": {
+          "quarantine_workload": 1.196
+        }
+      },
+      {
+        "context": "sa_misuse",
+        "learned_choice": "quarantine_workload",
+        "static_choice": "suspend_service_account",
+        "learned_reward": 1.194,
+        "static_reward": 1.1,
+        "q": {
+          "suspend_service_account": 1.05,
+          "quarantine_workload": 1.199
+        }
+      },
+      {
+        "context": "sensitive_file",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.154,
+          "rotate_credentials": 0.153
+        }
+      },
+      {
+        "context": "shell",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.199
+        }
+      },
+      {
+        "context": "suspicious_process",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "quarantine_workload": 1.186
+        }
+      },
+      {
+        "context": "unexpected_network",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "enforce_network_policy": 0.114,
+          "quarantine_workload": 1.204
+        }
+      },
+      {
+        "context": "workload_change",
+        "learned_choice": "replace_workload",
+        "static_choice": "replace_workload",
+        "learned_reward": 1.5,
+        "static_reward": 1.5,
+        "q": {
+          "replace_workload": 1.5,
+          "suspend_service_account": 1.068,
+          "suspend_deployment": 1.249
+        }
+      }
+    ],
+    "mean_learned": 1.412,
+    "mean_static": 1.391,
+    "caveat": "Reward is defined by this repository's own scoring model. A win here is not evidence about real clusters.",
+    "episodes": 1500
+  },
+  "runtime_seconds": 19.5
+}

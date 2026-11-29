@@ -1,0 +1,14 @@
+[
+  {
+    "cluster_id": "cluster-01",
+    "namespace": "sandbox",
+    "deployment": "demo-api",
+    "labels": {"app": "demo-api"},
+    "service_account": "demo-api",
+    "secret_refs": [],
+    "approved_by": "replace-with-reviewer",
+    "containers": [
+      {"name": "demo-api", "image": "registry.example/demo-api:1.0.0", "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}
+    ]
+  }
+]

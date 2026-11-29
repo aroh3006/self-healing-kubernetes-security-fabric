@@ -1,0 +1,12 @@
+# Not built or run during development. No Docker daemon was available.
+services:
+  backend:
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile.backend }
+    environment: { SHF_MODE: simulation }
+    volumes: [ "shf-data:/data" ]
+  frontend:
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile.frontend }
+    ports: [ "8080:80" ]
+    depends_on: [ backend ]
+volumes:
+  shf-data: {}

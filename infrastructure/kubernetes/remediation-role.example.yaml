@@ -1,0 +1,12 @@
+# Namespace scoped remediation permissions. Create this only in namespaces listed in
+# SHF_REAL_NAMESPACE_ALLOWLIST and only after review. Never bind it cluster wide.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: shf-remediation, namespace: sandbox }
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [patch, delete]
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    verbs: [patch]

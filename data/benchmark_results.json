@@ -1,0 +1,80 @@
+{
+  "machine": {
+    "python": "3.12.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpus": 12
+  },
+  "notes": "wall clock, single process, SQLite",
+  "detection_latency_benign": {
+    "runs": 2000,
+    "median_ms": 0.011,
+    "p95_ms": 0.013,
+    "max_ms": 0.162
+  },
+  "detection_latency_hit": {
+    "runs": 2000,
+    "median_ms": 0.038,
+    "p95_ms": 0.056,
+    "max_ms": 1.062
+  },
+  "ingest_throughput_memory": {
+    "events": 1000,
+    "seconds": 0.65,
+    "events_per_second": 1537.3,
+    "note": "benign events, no detections"
+  },
+  "ingest_throughput_file": {
+    "events": 1000,
+    "seconds": 4.567,
+    "events_per_second": 219.0,
+    "note": "benign events, no detections"
+  },
+  "graph_build_demo": {
+    "runs": 50,
+    "median_ms": 0.869,
+    "p95_ms": 0.919,
+    "max_ms": 1.338,
+    "nodes": 59,
+    "pods": 10
+  },
+  "blast_radius_demo": {
+    "runs": 50,
+    "median_ms": 1.973,
+    "p95_ms": 2.593,
+    "max_ms": 41.422
+  },
+  "blast_radius_210_pods": {
+    "runs": 5,
+    "median_ms": 123.441,
+    "p95_ms": 123.817,
+    "max_ms": 123.817,
+    "graph_nodes": 769,
+    "graph_edges": 23573,
+    "graph_build_ms": 565.476
+  },
+  "blast_radius_610_pods": {
+    "runs": 5,
+    "median_ms": 1042.957,
+    "p95_ms": 1171.864,
+    "max_ms": 1171.864,
+    "graph_nodes": 2189,
+    "graph_edges": 190373,
+    "graph_build_ms": 7647.877
+  },
+  "response_quarantine_ms": {
+    "runs": 30,
+    "median_ms": 0.64,
+    "p95_ms": 0.93
+  },
+  "recovery_full_lifecycle_ms": {
+    "runs": 30,
+    "median_ms": 1.09,
+    "p95_ms": 1.46,
+    "note": "simulation: pods start instantly. Real clusters add image pull and readiness time."
+  },
+  "scenario_compromised_workload_ms": {
+    "runs": 10,
+    "median_ms": 69.1,
+    "p95_ms": 81.6
+  }
+}

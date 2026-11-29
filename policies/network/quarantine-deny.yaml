@@ -1,0 +1,15 @@
+# Required in every namespace where real mode may quarantine pods.
+# Real quarantine only adds the label shf/quarantined=true to a pod. The label
+# does nothing by itself. This policy is what actually cuts the traffic.
+# The adapter refuses to quarantine when this policy is missing.
+# Status: YAML shape checked only. Never applied to a cluster by this project.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shf-quarantine-deny
+  namespace: production
+spec:
+  podSelector:
+    matchLabels:
+      shf/quarantined: "true"
+  policyTypes: [Ingress, Egress]

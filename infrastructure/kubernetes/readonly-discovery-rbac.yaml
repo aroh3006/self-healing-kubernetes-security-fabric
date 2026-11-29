@@ -1,0 +1,30 @@
+# Least privilege identity for real mode discovery. Read only.
+# Kubernetes RBAC cannot express "metadata only" for secrets. The adapter asks the
+# API server for PartialObjectMetadata and never stores or logs data fields.
+# Review whether granting list on secrets is acceptable before using this.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: shf-discovery, namespace: shf-system }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: shf-discovery-readonly }
+rules:
+  - apiGroups: [""]
+    resources: [namespaces, nodes, pods, services, serviceaccounts, secrets]
+    verbs: [get, list]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [roles, rolebindings, clusterroles, clusterrolebindings]
+    verbs: [get, list]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: shf-discovery-readonly }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: shf-discovery-readonly }
+subjects: [ { kind: ServiceAccount, name: shf-discovery, namespace: shf-system } ]
