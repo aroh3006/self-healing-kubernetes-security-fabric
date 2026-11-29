@@ -1,0 +1,16 @@
+.git
+.venv
+.worktrees
+node_modules
+frontend/node_modules
+frontend/dist
+**/__pycache__
+.pytest_cache
+data
+docs
+policies
+scripts
+simulator
+infrastructure
+backend/tests
+.env

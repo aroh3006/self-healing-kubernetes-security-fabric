@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     correlation_window_seconds: int = 900
     seed_demo_cluster: bool = True
     simulate_playbooks: bool = True  # score candidate playbooks on a cloned cluster before deciding
+    static_dir: str | None = None  # built dashboard to serve from the API process (single service deploys)
 
     def real_remediation_allowed(self) -> bool:
         return (

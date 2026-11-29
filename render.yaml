@@ -1,0 +1,11 @@
+# Render blueprint. One web service that serves both the API and the dashboard.
+services:
+  - type: web
+    name: self-healing-k8s-security-fabric
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SHF_MODE
+        value: simulation

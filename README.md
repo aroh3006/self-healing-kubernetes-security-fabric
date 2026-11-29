@@ -149,6 +149,16 @@ Current result: 181 backend tests and 36 frontend tests pass. All 10 scenarios p
 
 The short version. The default mode is a simulation. Credential rotation is synthetic. Falco and Tetragon parsers have never seen a live sensor. No eBPF sensor ships with the project. The real cluster adapter is untested. Confidence scores are heuristics and not model probabilities. The learner and the spread model run on this project's own assumptions. Four evasive variants are documented gaps. Full list in [LIMITATIONS.md](docs/LIMITATIONS.md).
 
+## Deploy on Render
+
+The root `Dockerfile` builds the dashboard and serves it from the API process. One web service gives one URL. `render.yaml` describes it (free plan, simulation mode).
+
+1. Create a Web Service from this repository. Choose the Docker runtime.
+2. Set the health check path to `/api/v1/health`.
+3. Keep a single instance. Cluster state and the event stream live in the process.
+
+Notes: authentication is off by default, so anyone with the URL can run scenarios and reset the simulation. Set `SHF_AUTH_ENABLED=true` and `SHF_API_KEYS` before sharing it. The free plan sleeps when idle and loses incident history on restart. The simulation re-seeds itself at start.
+
 ## Roadmap
 
 1. Run the real adapter against a kind cluster and write live tests.
