@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project specific
+node_modules/
+frontend/dist/
+.env
+data/*.db
+data/*.db-journal
+data/tmp*/
+data/*.log
+data/benchmark_stdout.txt
+.pytest_cache/
+.vitest/
+*.local
+
+
+# Local worktrees for UI comparison
+.worktrees/
