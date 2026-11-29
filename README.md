@@ -130,12 +130,23 @@ Command line version:
 
 ## Screenshots
 
-Placeholders until screenshots are committed:
+Captured from the deployed demo in simulation mode after running the compromised-workload scenario and a lateral movement probe. All figures come from the backend. Timings are wall clock values of the in-process simulation.
 
-- `docs/screenshots/overview.png` (not captured yet)
-- `docs/screenshots/attack-graph.png` (not captured yet)
-- `docs/screenshots/recovery-center.png` (not captured yet)
-- `docs/screenshots/digital-twin.png` (not captured yet)
+**Overview.** Live counts, recovery results, severity chart, risk score and recent incidents.
+
+![Overview](docs/screenshots/overview.png)
+
+**Attack graph.** The incident overlay highlights the blast radius and attack paths from the compromised workload (here `test-runner` reaching `postgres-admin` through its service account).
+
+![Attack graph](docs/screenshots/attack-graph.png)
+
+**Recovery center.** The nine step recovery from an approved specification, with its verification checks and the trusted image digest.
+
+![Recovery center](docs/screenshots/recovery-center.png)
+
+**Digital twin.** A blunt deny-all proposal is flagged before it is applied. The twin reports that `web-frontend` would lose access to `order-service`.
+
+![Digital twin](docs/screenshots/digital-twin.png)
 
 ## Testing
 
@@ -157,7 +168,7 @@ The root `Dockerfile` builds the dashboard and serves it from the API process. O
 2. Set the health check path to `/api/v1/health`.
 3. Keep a single instance. Cluster state and the event stream live in the process.
 
-Notes: authentication is off by default, so anyone with the URL can run scenarios and reset the simulation. Set `SHF_AUTH_ENABLED=true` and `SHF_API_KEYS` before sharing it. The free plan sleeps when idle and loses incident history on restart. The simulation re-seeds itself at start.
+Notes: authentication is off by default. Anyone with the URL can run scenarios and reset the simulation. Set `SHF_AUTH_ENABLED=true` and `SHF_API_KEYS` before sharing it. The free plan sleeps when idle and loses incident history on restart. The simulation re-seeds itself at start.
 
 ## Roadmap
 
